@@ -52,11 +52,18 @@
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             overflow-x: auto;
+            overflow-y: auto;
+            max-height: calc(100vh - 60px);
         }
 
         .flowchart-container h2 {
             color: #667eea;
             margin-bottom: 20px;
+        }
+
+        .mermaid {
+            width: 100%;
+            height: auto;
         }
 
         .node rect, .node circle, .node polygon, .node path {
@@ -66,6 +73,41 @@
         .node:hover rect, .node:hover circle, .node:hover polygon {
             filter: brightness(1.1);
             stroke-width: 3px !important;
+        }
+
+        /* Flowchart node sizing */
+        .node rect {
+            min-width: 140px !important;
+            min-height: 70px !important;
+        }
+
+        .node polygon {
+            min-width: 140px !important;
+        }
+
+        /* Flowchart text styling */
+        .nodeLabel {
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+            padding: 12px !important;
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            max-width: 140px !important;
+        }
+
+        .nodeLabel small {
+            font-size: 11px !important;
+            opacity: 0.7 !important;
+            display: block !important;
+            margin-top: 5px !important;
+        }
+
+        /* Edge labels */
+        .edgeLabel {
+            font-size: 12px !important;
+            background: white !important;
+            padding: 3px 6px !important;
+            border-radius: 3px !important;
         }
 
         .sidebar-header {
@@ -411,9 +453,357 @@
         .sidebar::-webkit-scrollbar-thumb:hover, .main-content::-webkit-scrollbar-thumb:hover {
             background: #5568d3;
         }
+
+        /* Daily Workflow Fixed Widget */
+        .daily-workflow-widget {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 380px;
+            max-height: 85vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 1000;
+            overflow-y: auto;
+            border: 3px solid #6c757d;
+        }
+
+        .daily-workflow-widget::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .daily-workflow-widget::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .daily-workflow-widget::-webkit-scrollbar-thumb {
+            background: #6c757d;
+            border-radius: 3px;
+        }
+
+        .workflow-header {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .workflow-header h2 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .workflow-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .workflow-content {
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        .workflow-item {
+            background: #f8f9fa;
+            border-left: 4px solid #6c757d;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+        }
+
+        .workflow-item h3 {
+            color: #495057;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .workflow-item ul {
+            margin-left: 18px;
+            margin-top: 6px;
+        }
+
+        .workflow-item li {
+            margin: 4px 0;
+            line-height: 1.4;
+        }
+
+        /* Sky's Closing Script Toggle Widget */
+        .closer-script-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        .closer-script-toggle {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .closer-script-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .closer-script-panel {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 500px;
+            max-height: 70vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow-y: auto;
+            border: 3px solid #764ba2;
+        }
+
+        .closer-script-panel.active {
+            display: block;
+        }
+
+        .closer-script-header {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .closer-script-header h2 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .closer-script-content {
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        .closer-script-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .closer-script-panel::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .closer-script-panel::-webkit-scrollbar-thumb {
+            background: #764ba2;
+            border-radius: 3px;
+        }
     </style>
 </head>
 <body>
+    <!-- Sky's Closing Script Toggle Widget -->
+    <div class="closer-script-widget">
+        <button class="closer-script-toggle" onclick="toggleCloserScript()">📋 Sky's Closing Script</button>
+        <div class="closer-script-panel" id="closerScriptPanel">
+            <div class="closer-script-header">
+                <h2>📋 Sky's Complete Call Script</h2>
+                <p>Full closing script for sales calls</p>
+            </div>
+            <div class="closer-script-content">
+                <h4>1) Frame</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Hey, I'm Sky. I'm the founder of ClipCut. I'm going to ask you a ton of questions to learn more about your business, then I can walk you through our strategy, packages, and pricing. Sound good?</div>
+
+                <h4>2) Discovery</h4>
+                <p><strong>General Doubt Creation Questions (use throughout):</strong></p>
+                <ul>
+                    <li>Why's that?</li>
+                    <li>How long has that been the case for?</li>
+                    <li>Have you tried to do anything to fix that?</li>
+                    <li>Man, that sounds frustrating.</li>
+                </ul>
+
+                <h4>A) Offer & Funnel</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Let's start with a high-level overview, what's your current product/service and price point?</div>
+                <p><strong>Track:</strong> Service/product, Solo founder?, Price point, Avatar, Funnel, Sales team, Social media goal</p>
+
+                <h4>B) Marketing</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>OK I just wanted to dive a little bit deeper into the marketing side.</div>
+                <p><strong>Track:</strong> What's working, What's not working, Ad spend, ROAS, CAC, Posting frequency, Content strategy, Content team, Conversion</p>
+
+                <h4>C) Numbers</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>I want to run through a few numbers so I can forecast some concrete numbers for you because organic can be ambiguous.</div>
+                <p><strong>Track:</strong> Average leads/month, AOV, LTV, Profit margin, Monthly expenses, Monthly revenue</p>
+
+                <h4>D) Agencies</h4>
+                <p><strong>Ask:</strong> Are you currently working with an agency? Have you worked with agencies before? What are you looking for? What are you not looking for?</p>
+
+                <h4>E) Timeline</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>When are you planning to choose an agency and start this project?</div>
+
+                <h4>F) Goal</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Gotcha and last question...</div>
+                <p><strong>Track their goal:</strong> Rev / Profit / Time</p>
+
+                <h4>3) Recap</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>You want to [goal] but you're currently [bottleneck] right?
+
+Yeah I think we can absolutely help you out. Matter of fact…</div>
+
+                <h4>4) Pitch - 4 Pillars</h4>
+
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>You actually remind me of Steve, Packleaderdogs, similar situation. Quick story: Pack Leader Dogs went from 150k → 750k followers with us by doubling down on reaction videos. Before: lots of formats, took too much time. After: reaction videos took ~8 min to record, averaged ~1.3M views per video. We're not guessing anymore. It's math. We send him 30 reaction videos we know we'll get 30m views and he'll make 200k. Would you mind if I share the system that we use with Steve and we will use with you? 4 main pillars to our system.</div>
+
+                <p><strong>Pillar 1: Our Team</strong></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Have you heard of the meme where agencies just outsource everything to the Philippines and India? Unlike most agencies that outsource everything to C- talent who don't know a single thing about content, we keep the core components in-house. So, all our strategists, scriptwriters, and managers are all perfectly English-speaking from either a first or second world country. And with the structure, We've generated over a billion views across our clients. We worked with clients like Diary of a CEO, Packleaderdogs, Whop, Chris Williamson. Do those names ring a bell? But we've also done really well with smaller accounts as well. Can you see how having a team with our experience increases the chance of hitting your goal?</div>
+
+                <p><strong>Pillar 2: Strategy</strong></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Most people just chase viral ideas — they see something trending, try to copy it, and hope it works. We don't do that. We test actual formats to find a repeatable style that works for you. Pack Leader Dogs — reaction videos became their winning format, now they average 1.3M views per video. And once we find your winning format, it will be impossible for you not to close a few clients, right? You were telling me your LTV was [X], meaning that's an instant [Y]K boost in your business just like that. Does that make sense? Can you see how the strategy of finding your format is the fastest way to scale your personal brand?</div>
+
+                <p><strong>Pillar 3: Done-For-You</strong></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>So effectively we're replacing a four-person team of strategists, copywriter, editor, and social media manager all together. Which will probably run you anywhere from like 10 to 15K per month if you actually want to find good talent. Not to mention that if you were to hire those people, you would need to be their point of contact. For us you only have one point of contact so you don't need to micromanage anybody. We strategize, brainstorm, script, edit, and post 28 videos per month. You meet with your strategist once a month. All you do is hit record. Most clients save 150 to 200 hours a month because all the production is off their plate. Does that make sense? Can you see how having an entire team running independently saves a ton of time and fast-tracks your progress?</div>
+
+                <p><strong>Pillar 4: Data</strong></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Every two weeks we track views, skip rate, follows, engagement, cash, and revenue. So we know exactly which formats are responsible for getting you views and vanity metrics — but also which ones are collecting the most cash. If a format is dying, we kill it early. If something is printing, we double down. Does that make sense? Can you see how using a data first approach keeps you on track to [goal]?</div>
+
+                <p><strong>Close the Pitch:</strong></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>And everything I kind of covered, right? Us doing the strategy to find your format using data with our team's experience. Doing basically everything for you so you just need to record. If you had to rate this service just from what you're hearing on a scale of 1-10 how likely do you think it'll help you fix your current content issues, what would you give it?
+
+Why that number?</div>
+
+                <h4>5) Price + Objections</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>And so for everything we just went over, it'll be $5,000 or $7,000 per month.</div>
+
+                <p><strong>Objection Handling:</strong></p>
+
+                <p><em>"I need to think about it":</em></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Can I just be honest with you for a second? Would you mind if I walk you through what normally happens? You get off this call, you're going to think about it, but then life kicks in — you've got things going on, obligations, and you never actually get a real window to sit down and make a decision. And then you never end up actually making a decision until the decision is made for you. And just so we're clear, you do not need to work with us but I would love it for you if you made an active decision so you can determine where the business goes. So what's really top of mind right now?</div>
+
+                <p><em>Logistics / cash timing:</em></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Is this a situation where you have the investment and you're unsure, or you don't have the investment and it'd bankrupt the business?</div>
+
+                <p><em>Value — run back through the pillars:</em></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Okay, so price aside - Do you think our team has the expertise and experience to do this for you? Do you think our strategy will work to find your winning format? Do you think having everything done for you will fast track the process and save a ton of time? Do you think us prioritizing will keep us on track and help us hit the goals faster?</div>
+
+                <p><em>Burned before — spouse analogy:</em></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Do you have a partner right now? Have you had any exes before? Would you agree that if you never stopped looking after the first bad relationship, you would never have found the one you're with now? Same idea applies to agencies.</div>
+
+                <p><em>Fear / discomfort:</em></p>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Growth is uncomfortable. If it felt easy, everyone would do it. The discomfort you're feeling right now is normal — it means you're about to do something that actually matters.</div>
+
+                <h4>6) Can't Close? Book Follow-Up</h4>
+                <div class="script-box">
+                    <button class="copy-btn" onclick="copyScript(this)">Copy</button>Alright, I totally respect that. Here's what I'd like to do — let's book a quick follow-up call so we can pick this back up when you've had a chance to think. That way we don't lose momentum and you have a real time set aside to make a decision. What does your schedule look like in the next couple days?</div>
+                <p><strong>Lock in a specific date and time before hanging up. Do not leave it open-ended.</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Workflow Widget (Always Visible) -->
+    <div class="daily-workflow-widget">
+        <div class="workflow-header">
+            <h2>📅 Daily Workflow</h2>
+            <p>Your daily checklist</p>
+        </div>
+        <div class="workflow-content">
+            <div class="workflow-item">
+                <h3>1️⃣ Confirm Calls on Calendar</h3>
+                <ul>
+                    <li>Day-before reminder (24hrs in advance)</li>
+                    <li>Morning-of reminder</li>
+                    <li>Include Zoom link in BOTH</li>
+                </ul>
+            </div>
+
+            <div class="workflow-item">
+                <h3>2️⃣ New Inbound Leads</h3>
+                <ul>
+                    <li>ManyChat Instagram DMs</li>
+                    <li>iClose form submissions</li>
+                    <li>Respond within 30 minutes</li>
+                </ul>
+            </div>
+
+            <div class="workflow-item">
+                <h3>3️⃣ Hot Leads Follow-Up</h3>
+                <ul>
+                    <li>Proposal sent - waiting on decision</li>
+                    <li>Making decision - thinking about it</li>
+                    <li>Closed lost - legitimate reason</li>
+                    <li>Check Sky's Notion/Loom for context</li>
+                </ul>
+            </div>
+
+            <div class="workflow-item">
+                <h3>4️⃣ Demo No-Shows ⚡ HIGH PRIORITY</h3>
+                <ul>
+                    <li><strong>[M11]</strong> Text + Instagram DM + Call 2x (see sidebar)</li>
+                    <li>Leave voicemail on 2nd call</li>
+                    <li>Follow up daily for 7 days</li>
+                    <li>After 7 days → Follow-Up Sequence</li>
+                </ul>
+            </div>
+
+            <div class="workflow-item">
+                <h3>5️⃣ iClose Qualified Leads (Didn't Book)</h3>
+                <ul>
+                    <li>Check if financially qualified (20K+/mo)</li>
+                    <li>If yes: Use <strong>[M3]</strong> script (see sidebar)</li>
+                    <li>If no: Use <strong>[M4]</strong> script (see sidebar)</li>
+                    <li>Then ask qualifying question</li>
+                    <li>Send booking link: clipcut.com</li>
+                </ul>
+            </div>
+
+            <div class="workflow-item">
+                <h3>6️⃣ Old Leads</h3>
+                <ul>
+                    <li>Inbound Request channel</li>
+                    <li>Booking Links Sent channel</li>
+                    <li>Disco Call Booked channel</li>
+                    <li>Use Follow-Up Sequence cadence</li>
+                </ul>
+            </div>
+
+            <div class="workflow-item" style="background: #d4edda; border-left-color: #28a745;">
+                <h3>📊 End of Day</h3>
+                <ul>
+                    <li>Update GoHighLevel with all interactions</li>
+                    <li>Queue up next day's confirmations</li>
+                    <li>Report to Sky/Curtis on Discord</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <!-- SIDEBAR -->
         <div class="sidebar">
@@ -434,13 +824,8 @@
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: Before continuing the conversation</h4>
-                            <h4>📍 Where: Their Instagram profile</h4>
-                        </div>
-
                         <div class="success-box">
-                            <h4>✅ What to Look For (CREDIBLE):</h4>
+                            <h4>✅ What to Look For:</h4>
                             <ul>
                                 <li>Real profile picture (not blank, not logo only)</li>
                                 <li>Clear bio with niche/expertise</li>
@@ -453,7 +838,7 @@
                         </div>
 
                         <div class="danger-box">
-                            <h4>❌ Red Flags (IGNORE & MOVE ON):</h4>
+                            <h4>❌ Red Flags:</h4>
                             <ul>
                                 <li>No profile picture or generic image</li>
                                 <li>No bio or vague bio</li>
@@ -462,11 +847,6 @@
                                 <li>Brand new account</li>
                                 <li>Random personal account with no business presence</li>
                             </ul>
-                        </div>
-
-                        <div class="warning-box">
-                            <h4>⚠️ If Ghost Account:</h4>
-                            <p>Don't respond. Don't waste time. Move to the next lead.</p>
                         </div>
                     </div>
                 </div>
@@ -483,30 +863,19 @@
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: Within 30 minutes of seeing the DM</h4>
-                            <h4>📍 Where: ManyChat</h4>
-                        </div>
-
-                        <h4 style="margin-top: 15px; color: #333;">What to Say:</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name], were you looking to create content for [their brand name]?</div>
 
-                        <div class="instructions">
-                            <h4>What You're Doing:</h4>
+                        <div class="warning-box">
+                            <h4>⚠️ E-commerce/DTC Qualification:</h4>
+                            <p><strong>If they're selling physical products, ask:</strong></p>
+                            <div class="script-box" style="margin-top: 10px;">
+                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Who would be the face of the content?</div>
+                            <p style="margin-top: 10px;"><strong>Options:</strong></p>
                             <ul>
-                                <li>Being direct and to the point</li>
-                                <li>Confirming what they want</li>
-                                <li>Setting up for the qualifying question</li>
-                            </ul>
-                        </div>
-
-                        <div class="success-box">
-                            <h4>✅ Do This:</h4>
-                            <ul>
-                                <li>Use their actual first name (check their Instagram profile)</li>
-                                <li>Use their brand name from their bio or profile</li>
-                                <li>Keep it simple - just this one message</li>
+                                <li><strong>Founder:</strong> Perfect, proceed normally</li>
+                                <li><strong>UGC Creators:</strong> Note: ClipCut provides scripts to the creators</li>
+                                <li><strong>Other:</strong> Assess if it's a fit</li>
                             </ul>
                         </div>
                     </div>
@@ -524,11 +893,6 @@
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: After they confirm what they want</h4>
-                            <h4>💡 Choose ONE of these questions:</h4>
-                        </div>
-
                         <h4 style="margin-top: 15px; color: #333;">Option 1 (Goal Question):</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>What's your main goal right now?</div>
@@ -537,17 +901,8 @@
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>What's the one thing stopping you from hitting your goal?</div>
 
-                        <div class="instructions">
-                            <h4>You're Looking For:</h4>
-                            <ul>
-                                <li>A clear, specific answer</li>
-                                <li>Evidence they have a real goal</li>
-                                <li>Proof they're thinking about growth</li>
-                            </ul>
-                        </div>
-
                         <div class="success-box">
-                            <h4>✅ Good Answers (Continue):</h4>
+                            <h4>✅ Good Answers:</h4>
                             <ul>
                                 <li>"I want to scale to $50K/month"</li>
                                 <li>"I need more clients - currently at 5, want to get to 20"</li>
@@ -557,7 +912,7 @@
                         </div>
 
                         <div class="danger-box">
-                            <h4>❌ Bad Answers (Move On):</h4>
+                            <h4>❌ Bad Answers:</h4>
                             <ul>
                                 <li>No response</li>
                                 <li>"Just curious"</li>
@@ -581,28 +936,12 @@
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: As soon as they answer the qualifying question</h4>
-                            <h4>🎯 Goal: Get them to book NOW</h4>
-                        </div>
-
-                        <h4 style="margin-top: 15px; color: #333;">What to Say:</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Awesome! Here's the link to book a call with Sky - he'll walk you through exactly how we can help:
 
-https://go.clipcut.com/b2a11290
+clipcut.com
 
 Pick a time that works for you 👍</div>
-
-                        <div class="warning-box">
-                            <h4>⚠️ Important:</h4>
-                            <ul>
-                                <li>No pitch</li>
-                                <li>No explaining the service</li>
-                                <li>No objection handling</li>
-                                <li>Just send the link and move on</li>
-                            </ul>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -618,27 +957,8 @@ Pick a time that works for you 👍</div>
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: Exactly 6 hours after sending the booking link</h4>
-                            <h4>🎯 Only if they HAVEN'T booked yet</h4>
-                        </div>
-
-                        <h4 style="margin-top: 15px; color: #333;">What to Say:</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name], did you get a chance to book yet?</div>
-
-                        <div class="instructions">
-                            <h4>What Happens Next:</h4>
-                            <ul>
-                                <li>If they book: Move to Step 6 (Post-Booking)</li>
-                                <li>If they don't book after this: Move on. They're not interested.</li>
-                            </ul>
-                        </div>
-
-                        <div class="danger-box">
-                            <h4>❌ Don't Chase:</h4>
-                            <p>If they don't book after this follow-up, stop. Don't send more messages. Move to the next lead.</p>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -654,31 +974,18 @@ Pick a time that works for you 👍</div>
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: As soon as you see they booked</h4>
-                            <h4>📍 Where: Instagram DM or SMS</h4>
+                        <div class="warning-box">
+                            <h4>⚠️ Text them on:</h4>
+                            <ul>
+                                <li><strong>Instagram DM leads:</strong> SMS only</li>
+                                <li><strong>iClose/VSL leads:</strong> BOTH Instagram DM + SMS</li>
+                            </ul>
                         </div>
 
-                        <h4 style="margin-top: 15px; color: #333;">What to Say:</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name], just saw you booked the call. Sky will be speaking with you on [Date] at [Time].
 
 Sounds good - see you on the call! 👍</div>
-
-                        <div class="instructions">
-                            <h4>Then Immediately Log in GoHighLevel:</h4>
-                            <ol>
-                                <li>Summary of conversation</li>
-                                <li>Their goal/challenge answer</li>
-                                <li>Tracking link: https://go.clipcut.com/b2a11290</li>
-                                <li>Status: BOOKED</li>
-                            </ol>
-                        </div>
-
-                        <div class="success-box">
-                            <h4>✅ Keep It Simple:</h4>
-                            <p>No long paragraphs. No overhyping. Just confirm they're booked and move on.</p>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -694,12 +1001,6 @@ Sounds good - see you on the call! 👍</div>
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: 24 hours before the call</h4>
-                            <h4>📍 Where: SMS (text message)</h4>
-                        </div>
-
-                        <h4 style="margin-top: 15px; color: #333;">What to Say:</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name]! 👋
 
@@ -708,14 +1009,6 @@ Quick reminder - you have a call with Sky tomorrow at [Time] PST.
 Here's your Zoom link: [Zoom Link]
 
 See you tomorrow!</div>
-
-                        <div class="instructions">
-                            <h4>After Sending:</h4>
-                            <ul>
-                                <li>Mark in GoHighLevel: "Day Before Reminder Sent"</li>
-                                <li>Set reminder for morning-of message</li>
-                            </ul>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -731,12 +1024,6 @@ See you tomorrow!</div>
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: Day of the call (morning)</h4>
-                            <h4>📍 Where: SMS (text message)</h4>
-                        </div>
-
-                        <h4 style="margin-top: 15px; color: #333;">What to Say:</h4>
                         <div class="script-box">
                             <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name]!
 
@@ -745,149 +1032,11 @@ Your call with Sky is today at [Time] PST.
 Zoom link: [Zoom Link]
 
 See you soon! 🚀</div>
-
-                        <div class="instructions">
-                            <h4>After Sending:</h4>
-                            <ul>
-                                <li>Mark in GoHighLevel: "Morning Reminder Sent"</li>
-                                <li>Wait for call time</li>
-                            </ul>
-                        </div>
-
-                        <div class="success-box">
-                            <h4>✅ Why This Matters:</h4>
-                            <p>These 2 touchpoints drive 70%+ show rate. Don't skip them!</p>
-                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Step 9: Sky's Sales Call -->
-            <div class="step-card info-step" onclick="toggleStep(this)">
-                <div class="step-header">
-                    <div class="step-title-container">
-                        <div class="step-number">9</div>
-                        <div class="step-title">Sky's Sales Call</div>
-                    </div>
-                    <div class="toggle-icon">▼</div>
-                </div>
-                <div class="step-content">
-                    <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: At scheduled call time</h4>
-                            <h4>🎯 What You Do: Update GHL to "SHOWED" - Sky handles everything else</h4>
-                        </div>
-
-                        <div class="closer-section">
-                            <h3>📋 Sky's Complete Call Script</h3>
-
-                            <h4>1) Frame</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey, I'm Sky. I'm the founder of ClipCut. I'm going to ask you a ton of questions to learn more about your business, then I can walk you through our strategy, packages, and pricing. Sound good?</div>
-
-                            <h4>2) Discovery</h4>
-                            <p><strong>General Doubt Creation Questions (use throughout):</strong></p>
-                            <ul>
-                                <li>Why's that?</li>
-                                <li>How long has that been the case for?</li>
-                                <li>Have you tried to do anything to fix that?</li>
-                                <li>Man, that sounds frustrating.</li>
-                            </ul>
-
-                            <h4>A) Offer & Funnel</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Let's start with a high-level overview, what's your current product/service and price point?</div>
-                            <p><strong>Track:</strong> Service/product, Solo founder?, Price point, Avatar, Funnel, Sales team, Social media goal</p>
-
-                            <h4>B) Marketing</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>OK I just wanted to dive a little bit deeper into the marketing side.</div>
-                            <p><strong>Track:</strong> What's working, What's not working, Ad spend, ROAS, CAC, Posting frequency, Content strategy, Content team, Conversion</p>
-
-                            <h4>C) Numbers</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>I want to run through a few numbers so I can forecast some concrete numbers for you because organic can be ambiguous.</div>
-                            <p><strong>Track:</strong> Average leads/month, AOV, LTV, Profit margin, Monthly expenses, Monthly revenue</p>
-
-                            <h4>D) Agencies</h4>
-                            <p><strong>Ask:</strong> Are you currently working with an agency? Have you worked with agencies before? What are you looking for? What are you not looking for?</p>
-
-                            <h4>E) Timeline</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>When are you planning to choose an agency and start this project?</div>
-
-                            <h4>F) Goal</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Gotcha and last question...</div>
-                            <p><strong>Track their goal:</strong> Rev / Profit / Time</p>
-
-                            <h4>3) Recap</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>You want to [goal] but you're currently [bottleneck] right?
-
-Yeah I think we can absolutely help you out. Matter of fact…</div>
-
-                            <h4>4) Pitch - 4 Pillars</h4>
-
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>You actually remind me of Steve, Packleaderdogs, similar situation. Quick story: Pack Leader Dogs went from 150k → 750k followers with us by doubling down on reaction videos. Before: lots of formats, took too much time. After: reaction videos took ~8 min to record, averaged ~1.3M views per video. We're not guessing anymore. It's math. We send him 30 reaction videos we know we'll get 30m views and he'll make 200k. Would you mind if I share the system that we use with Steve and we will use with you? 4 main pillars to our system.</div>
-
-                            <p><strong>Pillar 1: Our Team</strong></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Have you heard of the meme where agencies just outsource everything to the Philippines and India? Unlike most agencies that outsource everything to C- talent who don't know a single thing about content, we keep the core components in-house. So, all our strategists, scriptwriters, and managers are all perfectly English-speaking from either a first or second world country. And with the structure, We've generated over a billion views across our clients. We worked with clients like Diary of a CEO, Packleaderdogs, Whop, Chris Williamson. Do those names ring a bell? But we've also done really well with smaller accounts as well. Can you see how having a team with our experience increases the chance of hitting your goal?</div>
-
-                            <p><strong>Pillar 2: Strategy</strong></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Most people just chase viral ideas — they see something trending, try to copy it, and hope it works. We don't do that. We test actual formats to find a repeatable style that works for you. Pack Leader Dogs — reaction videos became their winning format, now they average 1.3M views per video. And once we find your winning format, it will be impossible for you not to close a few clients, right? You were telling me your LTV was [X], meaning that's an instant [Y]K boost in your business just like that. Does that make sense? Can you see how the strategy of finding your format is the fastest way to scale your personal brand?</div>
-
-                            <p><strong>Pillar 3: Done-For-You</strong></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>So effectively we're replacing a four-person team of strategists, copywriter, editor, and social media manager all together. Which will probably run you anywhere from like 10 to 15K per month if you actually want to find good talent. Not to mention that if you were to hire those people, you would need to be their point of contact. For us you only have one point of contact so you don't need to micromanage anybody. We strategize, brainstorm, script, edit, and post 28 videos per month. You meet with your strategist once a month. All you do is hit record. Most clients save 150 to 200 hours a month because all the production is off their plate. Does that make sense? Can you see how having an entire team running independently saves a ton of time and fast-tracks your progress?</div>
-
-                            <p><strong>Pillar 4: Data</strong></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Every two weeks we track views, skip rate, follows, engagement, cash, and revenue. So we know exactly which formats are responsible for getting you views and vanity metrics — but also which ones are collecting the most cash. If a format is dying, we kill it early. If something is printing, we double down. Does that make sense? Can you see how using a data first approach keeps you on track to [goal]?</div>
-
-                            <p><strong>Close the Pitch:</strong></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>And everything I kind of covered, right? Us doing the strategy to find your format using data with our team's experience. Doing basically everything for you so you just need to record. If you had to rate this service just from what you're hearing on a scale of 1-10 how likely do you think it'll help you fix your current content issues, what would you give it?
-
-Why that number?</div>
-
-                            <h4>5) Price + Objections</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>And so for everything we just went over, it'll be $7,000 per month.</div>
-
-                            <p><strong>Objection Handling:</strong></p>
-
-                            <p><em>"I need to think about it":</em></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Can I just be honest with you for a second? Would you mind if I walk you through what normally happens? You get off this call, you're going to think about it, but then life kicks in — you've got things going on, obligations, and you never actually get a real window to sit down and make a decision. And then you never end up actually making a decision until the decision is made for you. And just so we're clear, you do not need to work with us but I would love it for you if you made an active decision so you can determine where the business goes. So what's really top of mind right now?</div>
-
-                            <p><em>Logistics / cash timing:</em></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Is this a situation where you have the investment and you're unsure, or you don't have the investment and it'd bankrupt the business?</div>
-
-                            <p><em>Value — run back through the pillars:</em></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Okay, so price aside - Do you think our team has the expertise and experience to do this for you? Do you think our strategy will work to find your winning format? Do you think having everything done for you will fast track the process and save a ton of time? Do you think us prioritizing will keep us on track and help us hit the goals faster?</div>
-
-                            <p><em>Burned before — spouse analogy:</em></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Do you have a partner right now? Have you had any exes before? Would you agree that if you never stopped looking after the first bad relationship, you would never have found the one you're with now? Same idea applies to agencies.</div>
-
-                            <p><em>Fear / discomfort:</em></p>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Growth is uncomfortable. If it felt easy, everyone would do it. The discomfort you're feeling right now is normal — it means you're about to do something that actually matters.</div>
-
-                            <h4>6) Can't Close? Book Follow-Up</h4>
-                            <div class="script-box">
-                                <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Alright, I totally respect that. Here's what I'd like to do — let's book a quick follow-up call so we can pick this back up when you've had a chance to think. That way we don't lose momentum and you have a real time set aside to make a decision. What does your schedule look like in the next couple days?</div>
-                            <p><strong>Lock in a specific date and time before hanging up. Do not leave it open-ended.</strong></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- Step 9: Removed - Now in bottom-right toggle widget -->
 
             <!-- Step 10: Closed Won -->
             <div class="step-card outcome-won" onclick="toggleStep(this)">
@@ -900,34 +1049,12 @@ Why that number?</div>
                 </div>
                 <div class="step-content">
                     <div class="step-content-inner">
-                        <div class="instructions">
-                            <h4>⏰ When: Sky closes the deal</h4>
-                            <h4>🎯 What Happens: You earn commission!</h4>
-                        </div>
-
                         <div class="success-box">
                             <h4>🎉 YOU EARN 5% COMMISSION!</h4>
-                            <p>Because you engaged with this lead (sent booking link, confirmed, etc.), you get paid when they close.</p>
-                        </div>
-
-                        <div class="instructions">
-                            <h4>Commission Examples:</h4>
                             <ul>
-                                <li>$5,000 package = <strong>$250 commission</strong></li>
-                                <li>$8,000 package = <strong>$400 commission</strong></li>
-                                <li>$10,000 package = <strong>$500 commission</strong></li>
-                                <li>$15,000 package = <strong>$750 commission</strong></li>
+                                <li>$5,000/month deal = <strong>$250 commission</strong></li>
+                                <li>$7,000/month deal = <strong>$350 commission</strong></li>
                             </ul>
-                        </div>
-
-                        <div class="instructions">
-                            <h4>What You Do:</h4>
-                            <ol>
-                                <li>Celebrate! 🎉</li>
-                                <li>Confirm status is updated to "CLOSED WON" in GHL</li>
-                                <li>Track this in your commission spreadsheet</li>
-                                <li>Move on to next lead and keep the momentum going</li>
-                            </ol>
                         </div>
                     </div>
                 </div>
@@ -946,7 +1073,18 @@ Why that number?</div>
                     <div class="step-content-inner">
                         <div class="instructions">
                             <h4>⏰ When: Sky doesn't close the deal</h4>
-                            <h4>🎯 What You Do: Move on to next lead</h4>
+                            <h4>🎯 What You Do: Follow up using context from Sky</h4>
+                        </div>
+
+                        <div class="success-box">
+                            <h4>✅ Sky Provides Context:</h4>
+                            <p>After the call, Sky will provide you with:</p>
+                            <ul>
+                                <li><strong>Notion dashboard update</strong> - Notes on the call</li>
+                                <li><strong>Loom video (if needed)</strong> - Context on objections/situation</li>
+                                <li><strong>Reason for not closing</strong> - Price, timing, etc.</li>
+                            </ul>
+                            <p style="margin-top: 8px;">Use this context to personalize your follow-up approach.</p>
                         </div>
 
                         <div class="instructions">
@@ -968,8 +1106,8 @@ Why that number?</div>
                             <h4>What You Do:</h4>
                             <ol>
                                 <li>Confirm status is "CLOSED LOST" in GHL</li>
-                                <li>Sky will log the reason they didn't close</li>
-                                <li>Move on to the next lead</li>
+                                <li>Review Sky's notes/Loom for call context</li>
+                                <li>Enter them into the Follow-Up Sequence (see Follow-Up Sequence section)</li>
                                 <li>Keep booking more calls - volume wins!</li>
                             </ol>
                         </div>
@@ -997,7 +1135,8 @@ Why that number?</div>
                             <h4>🎯 YOU Handle This (Not Sky)</h4>
                         </div>
 
-                        <h4>Attempt 1: Immediately After No-Show</h4>
+                        <h4><strong>[M11]</strong> Text + Instagram DM + Call 2x</h4>
+                        <p><strong>Do all of these immediately after no-show:</strong></p>
 
                         <div class="warning-box">
                             <h4>Step 1: CALL Them Twice (Back to Back)</h4>
@@ -1033,15 +1172,146 @@ Why that number?</div>
                             <div class="script-box">
                                 <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>No worries! Life happens. Here's the link to reschedule:
 
-https://go.clipcut.com/b2a11290
+clipcut.com
 
 Pick a time that works for you 👍</div>
                             <p style="margin-top: 10px;"><strong>Important:</strong> When they rebook, send EXTRA confirmations!</p>
                         </div>
 
                         <div class="warning-box">
-                            <h4>❌ If No Response After This:</h4>
-                            <p>Move on. Update GoHighLevel to "No Show - No Response" and focus on next leads.</p>
+                            <h4>❌ If No Response After 7 Days:</h4>
+                            <p>Transition to the Follow-Up Sequence (see Follow-Up Sequence section).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 13: M3 - VSL/iClose Financially Qualified -->
+            <div class="step-card action-step" onclick="toggleStep(this)">
+                <div class="step-header">
+                    <div class="step-title-container">
+                        <div class="step-number">M3</div>
+                        <div class="step-title">VSL/iClose - Financially Qualified</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="step-content">
+                    <div class="step-content-inner">
+                        <p><strong>Use when:</strong> VSL/iClose lead didn't book AND they're doing $20K+/month</p>
+
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey, saw you filled out the form. Were you still looking to build up [their company name]'s account on Instagram?</div>
+
+                        <p style="margin-top: 10px;"><strong>After they respond:</strong> Ask qualifying question (M2), then send booking link (M5)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 14: M4 - VSL/iClose NOT Financially Qualified -->
+            <div class="step-card action-step" onclick="toggleStep(this)">
+                <div class="step-header">
+                    <div class="step-title-container">
+                        <div class="step-number">M4</div>
+                        <div class="step-title">VSL/iClose - Ask About Outside Investments</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="step-content">
+                    <div class="step-content-inner">
+                        <p><strong>Use when:</strong> VSL/iClose lead didn't book AND they're doing under $20K/month</p>
+
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey, saw you tried to book a call. We typically work with offers doing over $20K a month, but saw you filled out you guys were doing $0-20K. Out of curiosity, do you guys have outside investments or capital from a previous venture?</div>
+
+                        <div class="instructions" style="margin-top: 10px;">
+                            <h4>What "Outside Investments" Means:</h4>
+                            <ul>
+                                <li>Previous company they started</li>
+                                <li>Investor capital</li>
+                                <li>Some way to fund marketing despite not hitting $20K/mo yet</li>
+                            </ul>
+                        </div>
+
+                        <p style="margin-top: 10px;"><strong>If they have outside investments:</strong> Use M3 script, then proceed with qualifying question</p>
+                        <p><strong>If no outside investments:</strong> Enter Follow-Up Sequence</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 15: Follow-Up Sequence -->
+            <div class="step-card info-step" onclick="toggleStep(this)">
+                <div class="step-header">
+                    <div class="step-title-container">
+                        <div class="step-number">📬</div>
+                        <div class="step-title">Follow-Up Sequence</div>
+                    </div>
+                    <div class="toggle-icon">▼</div>
+                </div>
+                <div class="step-content">
+                    <div class="step-content-inner">
+                        <div class="instructions">
+                            <h4>🎯 Universal Follow-Up System</h4>
+                            <p>Use this sequence for ALL leads who didn't convert immediately:</p>
+                            <ul>
+                                <li>Leads who didn't book after initial outreach</li>
+                                <li>Demo no-shows (after 7 days of intensive recovery)</li>
+                                <li>Old leads from ManyChat</li>
+                                <li>Closed lost leads</li>
+                                <li>Any lead in long-term nurture</li>
+                            </ul>
+                        </div>
+
+                        <div class="success-box">
+                            <h4>📅 The Cadence:</h4>
+                            <ol>
+                                <li><strong>Days 1-7:</strong> Once per day</li>
+                                <li><strong>Weeks 2-13 (3 months):</strong> Once per week</li>
+                                <li><strong>Month 4+:</strong> Once per month (forever)</li>
+                            </ol>
+                        </div>
+
+                        <div class="instructions">
+                            <h4>🔄 6 Types of Follow-Ups (Rotate Through):</h4>
+                        </div>
+
+                        <h4 style="margin-top: 15px; color: #333;">1. Testimonial/Result</h4>
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name]! Just helped [Similar Client] go from [X] to [Y] with [specific result]. Thought of you - still working on [their goal]?</div>
+
+                        <h4 style="margin-top: 15px; color: #333;">2. Meme Follow-Up</h4>
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>[Send relevant meme about their industry/niche]
+
+Saw this and thought of you 😂 How's everything going with [their business]?</div>
+
+                        <h4 style="margin-top: 15px; color: #333;">3. Reacting to Story/Post</h4>
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Love what you're doing with [specific thing from their content]. How's [their goal/project] coming along?</div>
+
+                        <h4 style="margin-top: 15px; color: #333;">4. New Offer Mention</h4>
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name]! Noticed you're promoting [new offer/product]. This is exactly what we help scale with content. Still interested in chatting?</div>
+
+                        <h4 style="margin-top: 15px; color: #333;">5. YouTube Video</h4>
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Just dropped a video on [relevant topic]. Thought you'd find it helpful for [their goal]:
+
+[YouTube link]
+
+Let me know what you think!</div>
+
+                        <h4 style="margin-top: 15px; color: #333;">6. "How's It Going?" Check-In</h4>
+                        <div class="script-box">
+                            <button class="copy-btn" onclick="event.stopPropagation(); copyScript(this)">Copy</button>Hey [First Name], how's it going with [their specific offer/goal]?</div>
+
+                        <div class="success-box">
+                            <h4>✅ Pro Tips:</h4>
+                            <ul>
+                                <li>Delete old messages on Instagram to avoid looking spammy (if you have account access)</li>
+                                <li>Mix up the follow-up types - don't use the same one twice in a row</li>
+                                <li>Personalize based on their profile/recent activity</li>
+                                <li>NEVER stop following up - people buy when they're ready</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -1058,64 +1328,87 @@ Pick a time that works for you 👍</div>
                 <h2>Full Setter Process Flow</h2>
                 <div class="mermaid">
                     flowchart TD
-                        Start([New Instagram DM]) --> Check{Check Profile<br/>Credible?}
-                        Check -->|Yes| FirstMsg[Send First Message]
-                        Check -->|No - Ghost Account| Ignore[Ignore & Move On]
+                        %% Two Lead Sources
+                        Start([New Instagram DM]) --> Check{"Check Profile<br/>Credible?<br/><small>[D1]</small>"}
+                        VSL([VSL/iClose Lead]) --> VSLBooked{"Did They Book?<br/><small>[D2]</small>"}
 
-                        FirstMsg --> Qualify[Ask ONE Qualifying Question]
-                        Qualify --> GoodAnswer{Good Answer?}
-                        GoodAnswer -->|Yes| SendLink[Send Booking Link]
-                        GoodAnswer -->|No| MoveOn[Move On]
+                        %% Instagram DM Flow
+                        Check -->|Yes| FirstMsg["Send First<br/>Message<br/><small>[M1]</small>"]
+                        Check -->|No - Ghost| Ignore[Ignore &<br/>Move On]
 
-                        SendLink --> Booked{Did They Book?}
-                        Booked -->|Yes - Within 6hrs| PostBook[Send Post-Booking Confirmation]
-                        Booked -->|No - After 6hrs| FollowUp[6-Hour Follow-Up]
+                        FirstMsg --> Qualify["Ask ONE<br/>Qualifying<br/>Question<br/><small>[M2]</small>"]
 
-                        FollowUp --> BookedNow{Booked Now?}
+                        %% VSL/iClose Flow - Didn't Book
+                        VSLBooked -->|No| FinancialCheck{"Financially<br/>Qualified?<br/><small>[D3]</small>"}
+                        FinancialCheck -->|Yes| VSLOutreach["Ask Why<br/>Didn't Book<br/><small>[M3]</small>"]
+                        FinancialCheck -->|No| AskOutside["Ask About<br/>Outside<br/>Investments<br/><small>[M4]</small>"]
+
+                        AskOutside --> HasInvestments{"Has<br/>Outside<br/>Investments?<br/><small>[D4]</small>"}
+                        HasInvestments -->|Yes| VSLOutreach
+                        HasInvestments -->|No| FollowUpSeq[Enter<br/>Follow-Up<br/>Sequence]
+
+                        %% Both flows merge at qualifying question decision
+                        Qualify --> GoodAnswer{"Good<br/>Answer?<br/><small>[D5]</small>"}
+                        VSLOutreach --> GoodAnswer
+
+                        GoodAnswer -->|Yes| SendLink["Send<br/>Booking<br/>Link<br/><small>[M5]</small>"]
+                        GoodAnswer -->|No| FollowUpSeq
+
+                        %% Booking Flow (Both Sources Merge Here)
+                        SendLink --> Booked{"Did They<br/>Book?<br/><small>[D6]</small>"}
+                        VSLBooked -->|Yes| PostBook["Send<br/>Post-Booking<br/>Confirmation<br/><small>[M6]</small>"]
+                        Booked -->|Yes| PostBook
+                        Booked -->|No| FollowUp["6-Hour<br/>Follow-Up<br/><small>[M7]</small>"]
+
+                        FollowUp --> BookedNow{"Booked<br/>Now?<br/><small>[D7]</small>"}
                         BookedNow -->|Yes| PostBook
-                        BookedNow -->|No| MoveOn
+                        BookedNow -->|No| FollowUpSeq
 
-                        PostBook --> DayBefore[Day Before Reminder]
-                        DayBefore --> Morning[Morning Of Reminder]
-                        Morning --> CallTime{Call Time}
+                        %% Pre-Call Flow
+                        PostBook --> DayBefore["Day Before<br/>Reminder<br/>+ Zoom Link<br/><small>[M8]</small>"]
+                        DayBefore --> Morning["Morning Of<br/>Reminder<br/>+ Zoom Link<br/><small>[M9]</small>"]
+                        Morning --> CallTime{"Call<br/>Time<br/><small>[D8]</small>"}
 
-                        CallTime -->|Lead Shows| Show[Update GHL: SHOWED]
-                        CallTime -->|Lead No-Shows| NoShow[No-Show Recovery]
+                        CallTime -->|Shows| Show[Update GHL<br/>SHOWED]
+                        CallTime -->|No-Show| NoShow["No-Show<br/>Recovery<br/><small>[M11]</small>"]
 
-                        Show --> SkyCall[Sky Handles Call]
-                        SkyCall --> Close{Did They Close?}
-                        Close -->|Yes| Won[Closed Won - You Earn 5%]
-                        Close -->|No| Lost[Closed Lost - Move On]
+                        %% Call Outcomes
+                        Show --> SkyCall[Sky Handles<br/>Call]
+                        SkyCall --> Close{"Did They<br/>Close?<br/><small>[D9]</small>"}
+                        Close -->|Yes| Won[Closed Won<br/>Earn 5%]
+                        Close -->|No| Lost[Closed<br/>Lost]
 
-                        NoShow --> Immediate[Call 2x + DM Immediately]
-                        Immediate --> Response1{Response?}
-                        Response1 -->|Yes| Rebook[Send Booking Link Again]
-                        Response1 -->|No - Wait 24hrs| SecondAttempt[24hr Follow-Up Message]
+                        Lost --> FollowUpSeq
 
-                        SecondAttempt --> Response2{Response?}
-                        Response2 -->|Yes| Rebook
-                        Response2 -->|No| Dead[Mark Dead Lead]
+                        %% No-Show Recovery
+                        NoShow --> Immediate["Text + DM<br/>+ Call 2x<br/><small>[M11]</small>"]
+                        Immediate --> FollowUpSeq
 
-                        Rebook --> PostBook
+                        %% Follow-Up Sequence Details
+                        FollowUpSeq --> FUCadence[Days 1-7: Daily<br/>Weeks 2-13: Weekly<br/>Month 4+: Monthly]
 
+                        %% Styling
                         style Start fill:#667eea,color:#fff
+                        style VSL fill:#667eea,color:#fff
                         style Won fill:#28a745,color:#fff
                         style Lost fill:#dc3545,color:#fff
                         style Ignore fill:#6c757d,color:#fff
-                        style MoveOn fill:#6c757d,color:#fff
-                        style Dead fill:#6c757d,color:#fff
+                        style FollowUpSeq fill:#6c757d,color:#fff
+                        style FUCadence fill:#6c757d,color:#fff
                         style SkyCall fill:#764ba2,color:#fff
 
                         %% Decision diamonds - Yellow
                         style Check fill:#ffc107,color:#000
                         style GoodAnswer fill:#ffc107,color:#000
+                        style VSLBooked fill:#ffc107,color:#000
+                        style FinancialCheck fill:#ffc107,color:#000
+                        style HasInvestments fill:#ffc107,color:#000
                         style Booked fill:#ffc107,color:#000
                         style BookedNow fill:#ffc107,color:#000
                         style CallTime fill:#ffc107,color:#000
                         style Close fill:#ffc107,color:#000
-                        style Response1 fill:#ffc107,color:#000
-                        style Response2 fill:#ffc107,color:#000
 
+                        %% Click handlers
                         click Check clickProfile
                         click FirstMsg clickFirstMsg
                         click Qualify clickQualify
@@ -1129,7 +1422,8 @@ Pick a time that works for you 👍</div>
                         click Lost clickLost
                         click NoShow clickNoShow
                         click Immediate clickNoShow
-                        click SecondAttempt clickNoShow
+                        click FollowUpSeq clickFollowUpSeq
+                        click FUCadence clickFollowUpSeq
                 </div>
             </div>
         </div>
@@ -1139,7 +1433,26 @@ Pick a time that works for you 👍</div>
         mermaid.initialize({
             startOnLoad: true,
             theme: 'default',
-            securityLevel: 'loose'
+            securityLevel: 'loose',
+            flowchart: {
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 25,
+                nodeSpacing: 60,
+                rankSpacing: 70,
+                diagramPadding: 25,
+                useMaxWidth: true
+            },
+            themeVariables: {
+                fontSize: '14px',
+                fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                primaryColor: '#667eea',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#667eea',
+                lineColor: '#666',
+                secondaryColor: '#ffc107',
+                tertiaryColor: '#f8f9fa'
+            }
         });
 
         function toggleStep(element) {
@@ -1188,7 +1501,9 @@ Pick a time that works for you 👍</div>
             'skycall': 8,      // Step 9: Sky's Sales Call
             'won': 9,          // Step 10: Closed Won
             'lost': 10,        // Step 11: Closed Lost
-            'noshow': 11       // Step 12: No-Show Recovery
+            'noshow': 11,      // Step 12: No-Show Recovery
+            'followupseq': 12, // Step 13: Follow-Up Sequence
+            'workflow': 13     // Step 14: Daily Workflow
         };
 
         function openStep(stepKey) {
@@ -1223,6 +1538,8 @@ Pick a time that works for you 👍</div>
         function clickWon() { openStep('won'); }
         function clickLost() { openStep('lost'); }
         function clickNoShow() { openStep('noshow'); }
+        function clickFollowUpSeq() { openStep('followupseq'); }
+        function clickWorkflow() { openStep('workflow'); }
 
         // Make functions available globally for Mermaid
         window.clickProfile = clickProfile;
@@ -1237,6 +1554,14 @@ Pick a time that works for you 👍</div>
         window.clickWon = clickWon;
         window.clickLost = clickLost;
         window.clickNoShow = clickNoShow;
+        window.clickFollowUpSeq = clickFollowUpSeq;
+        window.clickWorkflow = clickWorkflow;
+
+        // Toggle Sky's Closing Script Widget
+        function toggleCloserScript() {
+            const panel = document.getElementById('closerScriptPanel');
+            panel.classList.toggle('active');
+        }
     </script>
 </body>
 </html>
